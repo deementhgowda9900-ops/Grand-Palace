@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grand Palace Hotel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    color:white;
+    background:
+    linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.88)),
+    url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=80')
+    no-repeat center/cover;
+    background-attachment:fixed;
+}
+
+/* HEADER */
+
+header{
+    background:rgba(0,0,0,0.92);
+    padding:20px;
+    text-align:center;
+    border-bottom:2px solid gold;
+    box-shadow:0 0 20px rgba(255,215,0,0.4);
+}
+
+header h1{
+    color:gold;
+    font-size:42px;
+    font-family:'Playfair Display',serif;
+    letter-spacing:2px;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:170px 20px 120px;
+}
+
+.hero h2{
+    font-size:58px;
+    color:gold;
+    font-family:'Playfair Display',serif;
+    text-shadow:0 0 20px rgba(255,215,0,0.7);
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:20px;
+    color:#ddd;
+}
+
+/* ROOM SECTION */
+
+.room-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:35px;
+    padding:50px 30px;
+}
+
+.room{
+    width:320px;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    cursor:pointer;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,215,0,0.5);
+    backdrop-filter:blur(6px);
+    transition:all 0.4s ease;
+}
+
+/* GOLDEN EFFECT */
+
+.room:hover,
+.room:active{
+    background:linear-gradient(145deg,#ffd700,#b8860b);
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 35px gold;
+    border:1px solid gold;
+}
+
+.room:hover h3,
+.room:hover p,
+.room:active h3,
+.room:active p{
+    color:black;
+}
+
+.room h3{
+    color:gold;
+    font-size:32px;
+    margin-bottom:15px;
+    font-family:'Playfair Display',serif;
+}
+
+.room p{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.room button{
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    color:black;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.room:hover button,
+.room:active button{
+    background:black;
+    color:gold;
+}
+
+/* GALLERY */
+
+#gallery{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    overflow:auto;
+    z-index:999;
+}
+
+/* BACK BUTTON */
+
+#backBtn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:gold;
+    color:black;
+    padding:12px 24px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:1000;
+    box-shadow:0 0 15px gold;
+}
+
+/* IMAGE SECTION */
+
+#images{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:90px;
+    padding-bottom:40px;
+}
+
+.image-box{
+    width:90%;
+    max-width:1000px;
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.image-box h2{
+    color:gold;
+    font-size:30px;
+    margin-bottom:15px;
+    font-family:'Playfair Display',serif;
+}
+
+.image-box img{
+    width:100%;
+    border-radius:20px;
+    border:4px solid gold;
+    box-shadow:0 0 25px rgba(255,215,0,0.7);
+}
+
+/* FOOTER */
+
+footer{
+    background:black;
+    text-align:center;
+    padding:30px;
+    margin-top:40px;
+    border-top:1px solid gold;
+    color:gold;
+}
+
+footer p{
+    margin:8px 0;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h2{
+    font-size:38px;
+}
+
+.room{
+    width:100%;
+}
+
+.image-box h2{
+    font-size:24px;
+}
+
+#backBtn{
+    padding:10px 18px;
+    font-size:14px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏨 GRAND PALACE HOTEL</h1>
+</header>
+
+<section class="hero">
+
+<h2>Luxury & Comfort Redefined</h2>
+
+<p>Experience Royal Elegance & Premium Stay</p>
+
+</section>
+
+<!-- ROOMS -->
+
+<div class="room-container">
+
+<!-- STANDARD -->
+
+<div class="room" onclick="showGallery('standard')">
+
+<h3>Standard Room</h3>
+
+<p>₹1000 / Night</p>
+
+<button onclick="goToBooking(event,'Standard Room')">
+Book Now
+</button>
+
+</div>
+
+<!-- DELUXE -->
+
+<div class="room" onclick="showGallery('deluxe')">
+
+<h3>Deluxe Room</h3>
+
+<p>₹2000 / Night</p>
+
+<button onclick="goToBooking(event,'Deluxe Room')">
+Book Now
+</button>
+
+</div>
+
+<!-- SUITE -->
+
+<div class="room" onclick="showGallery('suite')">
+
+<h3>Suite Room</h3>
+
+<p>₹3500 / Night</p>
+
+<button onclick="goToBooking(event,'Suite Room')">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+<!-- GALLERY -->
+
+<div id="gallery">
+
+<div id="backBtn" onclick="closeGallery()">
+⬅ Back
+</div>
+
+<div id="images"></div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Grand Palace Hotel</p>
+
+<p>
+📞 Contact:
+<span style="color:white;">
+9019830055
+</span>
+</p>
+
+<p>
+💬 Email:
+<span style="color:white;">
+grandpalace886@gmail.com
+</span>
+</p>
+
+</footer>
+
+<script>
+
+/* ROOM GALLERY */
+
+function showGallery(type){
+
+let imagesDiv = document.getElementById("images");
+
+imagesDiv.innerHTML = "";
+
+let rooms = {
+
+standard:[
+
+{
+title:"🛏 Standard Bedroom",
+img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+title:"🚿 Standard Washroom",
+img:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=80"
+}
+
+],
+
+deluxe:[
+
+{
+title:"🛏 Deluxe Bedroom",
+img:"https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+title:"🚿 Deluxe Luxury Washroom",
+img:"https://images.unsplash.com/photo-1604709177225-055f99402ea3?auto=format&fit=crop&w=1200&q=80"
+}
+
+],
+
+suite:[
+
+{
+title:"🛏 Suite Royal Bedroom",
+img:"https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+title:"🚿 Suite Royal Washroom",
+img:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"
+}
+
+]
+
+};
+
+rooms[type].forEach(item => {
+
+let box = document.createElement("div");
+
+box.className = "image-box";
+
+box.innerHTML = `
+
+<h2>${item.title}</h2>
+
+<img src="${item.img}" alt="${item.title}">
+
+`;
+
+imagesDiv.appendChild(box);
+
+});
+
+document.getElementById("gallery").style.display = "block";
+
+}
+
+/* CLOSE GALLERY */
+
+function closeGallery(){
+
+document.getElementById("gallery").style.display = "none";
+
+}
+
+/* BOOKING PAGE */
+
+function goToBooking(event, roomType){
+
+event.stopPropagation();
+
+window.location.href =
+"booking.html?room=" + encodeURIComponent(roomType);
+
+}
+
+</script>
+
+</body>
+</html>

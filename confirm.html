@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Booking Confirmation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+font-family:'Poppins',sans-serif;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+overflow:auto;
+position:relative;
+color:white;
+}
+
+body::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:rgba(255,215,0,0.08);
+border-radius:50%;
+top:-180px;
+left:-180px;
+filter:blur(60px);
+}
+
+body::after{
+content:'';
+position:absolute;
+width:450px;
+height:450px;
+background:rgba(255,215,0,0.08);
+border-radius:50%;
+bottom:-150px;
+right:-150px;
+filter:blur(60px);
+}
+
+.container{
+position:relative;
+width:100%;
+max-width:650px;
+padding:40px 35px;
+text-align:center;
+background:rgba(0,0,0,0.65);
+backdrop-filter:blur(14px);
+border-radius:30px;
+border:2px solid rgba(255,215,0,0.3);
+box-shadow:
+0 0 30px rgba(255,215,0,0.25),
+0 0 70px rgba(255,215,0,0.1);
+animation:fadeIn 1s ease;
+z-index:1;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.success-icon{
+font-size:70px;
+margin-bottom:10px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+
+h1{
+font-size:38px;
+color:gold;
+margin-bottom:25px;
+font-weight:700;
+text-shadow:0 0 15px rgba(255,215,0,0.5);
+}
+
+.details-box{
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,215,0,0.2);
+border-radius:20px;
+padding:25px;
+text-align:left;
+box-shadow:0 0 20px rgba(255,215,0,0.08);
+margin-bottom:25px;
+}
+
+.detail{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.detail:last-child{
+border-bottom:none;
+}
+
+.label{
+color:gold;
+font-weight:600;
+font-size:16px;
+}
+
+.value{
+color:white;
+font-size:16px;
+text-align:right;
+max-width:60%;
+word-break:break-word;
+}
+
+/* INVOICE */
+
+#invoice{
+margin-top:20px;
+background:white;
+color:black;
+padding:35px;
+border-radius:25px;
+text-align:left;
+box-shadow:0 0 25px rgba(255,215,0,0.4);
+}
+
+.invoice-title{
+text-align:center;
+color:#b8860b;
+font-size:34px;
+font-weight:700;
+margin-bottom:25px;
+}
+
+.invoice-line{
+margin:14px 0;
+font-size:17px;
+}
+
+.invoice-success{
+margin-top:25px;
+padding:15px;
+border-radius:12px;
+background:#e9ffe9;
+color:green;
+font-weight:600;
+text-align:center;
+font-size:18px;
+}
+
+.invoice-footer{
+margin-top:25px;
+text-align:center;
+font-size:15px;
+color:#555;
+line-height:1.7;
+}
+
+/* BUTTONS */
+
+.button-group{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.home-btn{
+display:inline-block;
+padding:14px 28px;
+border-radius:14px;
+background:linear-gradient(135deg,#FFD700,#C9A227);
+color:black;
+text-decoration:none;
+font-size:16px;
+font-weight:700;
+transition:0.4s ease;
+box-shadow:0 0 20px rgba(255,215,0,0.35);
+border:none;
+cursor:pointer;
+}
+
+.home-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 30px rgba(255,215,0,0.6);
+}
+
+@media(max-width:650px){
+
+.container{
+padding:30px 20px;
+}
+
+h1{
+font-size:30px;
+}
+
+.detail{
+flex-direction:column;
+align-items:flex-start;
+gap:8px;
+}
+
+.value{
+max-width:100%;
+text-align:left;
+}
+
+.button-group{
+flex-direction:column;
+}
+
+#invoice{
+padding:25px;
+}
+
+.invoice-title{
+font-size:28px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="success-icon">🎉</div>
+
+<h1>Booking Confirmed</h1>
+
+<div class="details-box">
+
+<div class="detail">
+<span class="label">Guest Name</span>
+<span class="value" id="name"></span>
+</div>
+
+<div class="detail">
+<span class="label">Room Type</span>
+<span class="value" id="room"></span>
+</div>
+
+<div class="detail">
+<span class="label">Phone Number</span>
+<span class="value" id="phone"></span>
+</div>
+
+<div class="detail">
+<span class="label">Stay Dates</span>
+<span class="value" id="dates"></span>
+</div>
+
+<div class="detail">
+<span class="label">Booking ID</span>
+<span class="value" id="bookingid"></span>
+</div>
+
+</div>
+
+<!-- INVOICE -->
+
+<div id="invoice">
+
+<h2 class="invoice-title">
+🏨 GRAND PALACE HOTEL
+</h2>
+
+<hr>
+
+<div class="invoice-line">
+<strong>Booking ID:</strong>
+<span id="invoiceid"></span>
+</div>
+
+<div class="invoice-line">
+<strong>Guest Name:</strong>
+<span id="invoicename"></span>
+</div>
+
+<div class="invoice-line">
+<strong>Phone Number:</strong>
+<span id="invoicephone"></span>
+</div>
+
+<div class="invoice-line">
+<strong>Room Type:</strong>
+<span id="invoiceroom"></span>
+</div>
+
+<div class="invoice-line">
+<strong>Check-In Date:</strong>
+<span id="invoicecheckin"></span>
+</div>
+
+<div class="invoice-line">
+<strong>Check-Out Date:</strong>
+<span id="invoicecheckout"></span>
+</div>
+
+<div class="invoice-success">
+✅ PAYMENT SUCCESSFUL
+</div>
+
+<div class="invoice-footer">
+Thank you for choosing Grand Palace Hotel.<br>
+We wish you a luxurious and comfortable stay.
+</div>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="button-group">
+
+<button onclick="downloadInvoice()" class="home-btn">
+Download Invoice
+</button>
+
+<button onclick="sendWhatsApp()" class="home-btn">
+Send To WhatsApp
+</button>
+
+<a href="index.html" class="home-btn">
+Go Home
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+const room = params.get("room");
+const phone = params.get("phone");
+const checkin = params.get("checkin");
+const checkout = params.get("checkout");
+
+const bookingID =
+"GPH" + Math.floor(Math.random() * 100000);
+
+/* DETAILS */
+
+document.getElementById("name").innerText = name;
+document.getElementById("room").innerText = room;
+document.getElementById("phone").innerText = phone;
+
+document.getElementById("dates").innerText =
+checkin + " to " + checkout;
+
+document.getElementById("bookingid").innerText =
+bookingID;
+
+/* INVOICE */
+
+document.getElementById("invoiceid").innerText =
+bookingID;
+
+document.getElementById("invoicename").innerText =
+name;
+
+document.getElementById("invoicephone").innerText =
+phone;
+
+document.getElementById("invoiceroom").innerText =
+room;
+
+document.getElementById("invoicecheckin").innerText =
+checkin;
+
+document.getElementById("invoicecheckout").innerText =
+checkout;
+
+/* DOWNLOAD INVOICE */
+
+function downloadInvoice(){
+
+html2canvas(document.getElementById("invoice")).then(canvas => {
+
+const link = document.createElement("a");
+
+link.download = "GrandPalaceInvoice.png";
+
+link.href = canvas.toDataURL();
+
+link.click();
+
+});
+
+}
+
+/* WHATSAPP */
+
+function sendWhatsApp(){
+
+alert(
+"Invoice image will download automatically.\n\nAfter WhatsApp opens, attach the downloaded invoice image and send it."
+);
+
+downloadInvoice();
+
+setTimeout(() => {
+
+window.open("https://wa.me/91" + phone, "_blank");
+
+}, 1500);
+
+}
+
+</script>
+
+</body>
+</html>
